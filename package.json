@@ -1,0 +1,15 @@
+{
+  "name": "fitflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FitFlow — fitness habit tracker (React, Node, Express, MongoDB-ready)",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "start": "npm --prefix server start",
+    "test": "npm --prefix server test",
+    "check": "npm --prefix server run check",
+    "build": "npm --prefix client run build"
+  }
+}
