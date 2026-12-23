@@ -4,7 +4,15 @@
 
 FitFlow is a fitness habit tracker built by Zain Ul Abidin with React, Node.js, Express and MongoDB (optional). Create habits with a category, weekly target, colour and icon; check in each day; watch streaks, weekly progress and goals build up. It tracks the habits you choose to log — it does not give medical or health advice and makes no health claims.
 
-<!-- Screenshots: add after production deploy (dashboard, weekly chart, mobile view). -->
+## Screenshots
+
+![Desktop](docs/screenshots/desktop-main.png)
+
+![Feature view](docs/screenshots/desktop-feature.png)
+
+![Mobile](docs/screenshots/mobile-main.png)
+
+
 
 ## Features
 
