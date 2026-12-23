@@ -3,7 +3,11 @@ import { localRepository } from "./localStore.js";
 // API-ready data layer. The UI talks to a repository interface; at startup we
 // probe the FitFlow API and fall back to local persistence when it is
 // unreachable, so the same build works as a full-stack app or a static demo.
-const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:4100").replace(/\/$/, "");
+// Same-origin /api in production (single-service Vercel deploy);
+// local dev talks to the Express server on port 4100.
+const API_URL = (
+  import.meta.env.VITE_API_URL || (import.meta.env.PROD ? "" : "http://localhost:4100")
+).replace(/\/$/, "");
 
 async function request(path, options = {}) {
   const controller = new AbortController();
