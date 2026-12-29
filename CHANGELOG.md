@@ -1,5 +1,9 @@
 # Changelog
 
+## QA responsive fix — 2026-12-29
+
+- Fixed horizontal overflow from decorative masthead orbs (436px layout at 320px viewport, scrollW 836 at 768px): `overflow-x: clip` on html/body, grid children `min-width: 0`. Verified by live CSS injection at 320/768px; local fix pending push/deploy.
+
 ## 2026-12-29 (Export + weekly summary)
 - CSV/JSON export of habits, goals and check-in logs: `GET /api/export?format=json|csv` attachment download plus dashboard Download CSV/JSON buttons that also work in local demo mode. Demo records stay labelled `demo` in exports; CSV escaping and spreadsheet-formula guard included.
 - Weekly summary stats API/UI: `GET /api/stats/weekly` (trailing 7 days vs previous 7, best day, active days, per-habit/category breakdowns) and a Weekly summary dashboard panel.

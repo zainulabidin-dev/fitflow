@@ -360,3 +360,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .stat-card, .panel, .habit-card, .goal-card, .summary-card { border: 1px solid ButtonText; }
   [data-tilt]::after { display: none; }
 }
+
+/* QA audit phase 2 (2026-12-29): decorative masthead orbs extend past the
+   viewport and forced horizontal overflow (436px layout at 320px, scrollW
+   836 at 768px). Clip horizontal overflow; grid children may shrink. */
+html, body { overflow-x: clip; }
+.stats-grid > *, .summary-grid > *, .habit-grid > *, .panel { min-width: 0; }
