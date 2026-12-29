@@ -1,0 +1,10 @@
+{
+  "name": "FitFlow — Habits that move with you",
+  "short_name": "FitFlow",
+  "description": "Fitness habit tracker with daily check-ins, streaks, weekly summary, goals and CSV/JSON export.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf7f2",
+  "theme_color": "#1d4ed8",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

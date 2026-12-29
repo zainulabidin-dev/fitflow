@@ -115,3 +115,65 @@ export function computeStats(habits) {
 export function dayLabel(key) {
   return parseKey(key).toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" });
 }
+
+/** Trailing-7-day summary vs the previous 7 days. Mirrors the server's
+ * buildWeeklySummary (GET /api/stats/weekly) so local mode matches. */
+export function computeWeeklySummary(habits, endKey = todayKey()) {
+  const days = lastNDays(7, endKey);
+  const window = new Set(days);
+  const previousWindow = new Set(lastNDays(7, addDays(endKey, -7)));
+  const enriched = habits.map((h) => {
+    const checkins = h.checkins || [];
+    const weekCount = checkins.filter((k) => window.has(k)).length;
+    return {
+      ...h,
+      weekCount,
+      weekProgress: h.targetPerWeek
+        ? Math.min(100, Math.round((weekCount / h.targetPerWeek) * 100)) : 0,
+      previousWeekCount: checkins.filter((k) => previousWindow.has(k)).length,
+    };
+  });
+  const byDay = days.map((date) => ({
+    date,
+    count: enriched.filter((h) => (h.checkins || []).includes(date)).length,
+  }));
+  const checkins = enriched.reduce((s, h) => s + h.weekCount, 0);
+  const previousCheckins = enriched.reduce((s, h) => s + h.previousWeekCount, 0);
+  const target = enriched.reduce((s, h) => s + h.targetPerWeek, 0);
+  const change = checkins - previousCheckins;
+  const best = byDay.reduce((top, d) => (d.count > (top?.count ?? -1) ? d : top), null);
+  const categories = new Map();
+  for (const h of enriched) {
+    const entry = categories.get(h.category) ||
+      { category: h.category, habits: 0, checkins: 0, target: 0 };
+    entry.habits += 1; entry.checkins += h.weekCount; entry.target += h.targetPerWeek;
+    categories.set(h.category, entry);
+  }
+  return {
+    window: { start: days[0], end: endKey, previousStart: addDays(endKey, -13), previousEnd: addDays(endKey, -7) },
+    totals: {
+      habits: enriched.length, checkins, target,
+      completionPercent: target ? Math.min(100, Math.round((checkins / target) * 100)) : 0,
+      activeDays: byDay.filter((d) => d.count > 0).length,
+      averagePerDay: Math.round((checkins / 7) * 10) / 10,
+      habitsMeetingTarget: enriched.filter((h) => h.weekCount >= h.targetPerWeek).length,
+    },
+    previous: {
+      checkins: previousCheckins, change,
+      changePercent: previousCheckins ? Math.round((change / previousCheckins) * 100) : null,
+    },
+    bestDay: best && best.count > 0 ? best : null,
+    byDay,
+    byCategory: [...categories.values()]
+      .map((c) => ({ ...c, completionPercent: c.target ? Math.min(100, Math.round((c.checkins / c.target) * 100)) : 0 }))
+      .sort((a, b) => b.checkins - a.checkins || a.category.localeCompare(b.category)),
+    habits: enriched
+      .map((h) => ({
+        id: h.id, name: h.name, category: h.category, demo: Boolean(h.demo),
+        targetPerWeek: h.targetPerWeek, weekCount: h.weekCount,
+        weekProgress: h.weekProgress, currentStreak: h.currentStreak,
+        metTarget: h.weekCount >= h.targetPerWeek,
+      }))
+      .sort((a, b) => b.weekProgress - a.weekProgress || a.name.localeCompare(b.name)),
+  };
+}

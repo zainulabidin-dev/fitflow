@@ -8,9 +8,9 @@ export default function WeeklyChart({ week, totalHabits }) {
   const barWidth = 44;
   const gap = (width - barWidth * week.length) / (week.length + 1);
   return (
-    <section className="panel chart-panel" aria-label="Weekly activity chart">
+    <section className="panel chart-panel" aria-labelledby="weekly-chart-heading">
       <div className="panel-head">
-        <h2><span className="panel-index">01</span> The week so far</h2>
+        <h2 id="weekly-chart-heading"><span className="panel-index">01</span> The week so far</h2>
         <p>Check-ins per day, last 7 days</p>
       </div>
       <svg viewBox={`0 0 ${width} ${height + 34}`} role="img"
@@ -32,6 +32,15 @@ export default function WeeklyChart({ week, totalHabits }) {
           );
         })}
       </svg>
+      <table className="sr-only">
+        <caption>Check-ins per day, last 7 days</caption>
+        <thead><tr><th scope="col">Day</th><th scope="col">Date</th><th scope="col">Check-ins</th></tr></thead>
+        <tbody>
+          {week.map((day) => (
+            <tr key={day.date}><th scope="row">{dayLabel(day.date)}</th><td>{day.date}</td><td>{day.count}</td></tr>
+          ))}
+        </tbody>
+      </table>
     </section>
   );
 }

@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import Header from "../components/Header.jsx";
 import StatsOverview from "../components/StatsOverview.jsx";
 import WeeklyChart from "../components/WeeklyChart.jsx";
+import WeeklySummary from "../components/WeeklySummary.jsx";
 import SearchFilter from "../components/SearchFilter.jsx";
 import HabitCard from "../components/HabitCard.jsx";
 import HabitForm from "../components/HabitForm.jsx";
@@ -27,13 +28,14 @@ export default function DashboardView({ flow }) {
     return sorted;
   }, [flow.habits, search, category, sort]);
 
-  if (flow.status === "loading") return <main className="shell"><Header mode={flow.mode} /><LoadingState /></main>;
-  if (flow.status === "error") return <main className="shell"><Header mode={flow.mode} /><ErrorState message={flow.error} onRetry={flow.retry} /></main>;
+  if (flow.status === "loading") return <main className="shell" id="main-content"><Header mode={flow.mode} /><LoadingState /></main>;
+  if (flow.status === "error") return <main className="shell" id="main-content"><Header mode={flow.mode} /><ErrorState message={flow.error} onRetry={flow.retry} /></main>;
 
   const closeForm = () => { setFormOpen(false); setEditing(null); };
 
   return (
-    <main className="shell">
+    <main className="shell" id="main-content" tabIndex={-1}>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <Header mode={flow.mode} />
 
       {flow.mode === "local" && (
@@ -52,10 +54,11 @@ export default function DashboardView({ flow }) {
 
       <StatsOverview stats={flow.stats} />
       <WeeklyChart week={flow.stats.week} totalHabits={flow.stats.totalHabits} />
+      <WeeklySummary summary={flow.weeklySummary} habits={flow.habits} goals={flow.goals} />
 
-      <section className="panel" aria-label="Your habits">
+      <section className="panel" aria-labelledby="habits-heading">
         <div className="panel-head">
-          <h2><span className="panel-index">02</span> Your habits</h2>
+          <h2 id="habits-heading"><span className="panel-index">03</span> Your habits</h2>
           <button type="button" className="primary-btn" onClick={() => { setEditing(null); setFormOpen((open) => !open); }}>
             {formOpen && !editing ? "Close form" : "+ Add habit"}
           </button>
@@ -76,6 +79,9 @@ export default function DashboardView({ flow }) {
 
         <SearchFilter search={search} setSearch={setSearch} category={category}
           setCategory={setCategory} sort={sort} setSort={setSort} />
+        <p className="sr-only" role="status">
+          Showing {visibleHabits.length} of {flow.habits.length} habits
+        </p>
 
         {visibleHabits.length === 0 ? (
           <EmptyHabits

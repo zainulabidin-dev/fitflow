@@ -3,11 +3,53 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="FitFlow — a fitness habit tracker. Habits that move with you." />
     <title>FitFlow — Habits that move with you</title>
+    <meta
+      name="description"
+      content="FitFlow is a fitness habit tracker: create habits, check in daily, follow streaks and a weekly summary, set goals, and export your habit logs as CSV or JSON."
+    />
+    <meta name="author" content="Zain Ul Abidin" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#1d4ed8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Open Graph / Twitter. og:image is root-relative because the final
+         deployment origin is set at deploy time; make it absolute (and add
+         og:url + canonical) once the production URL is fixed. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FitFlow" />
+    <meta property="og:title" content="FitFlow — Habits that move with you" />
+    <meta
+      property="og:description"
+      content="A fitness habit tracker with daily check-ins, streaks, a weekly summary, goals and CSV/JSON export."
+    />
+    <meta property="og:image" content="/og-image.svg" />
+    <meta property="og:image:alt" content="FitFlow — Habits that move with you" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FitFlow — Habits that move with you" />
+    <meta
+      name="twitter:description"
+      content="A fitness habit tracker with daily check-ins, streaks, a weekly summary, goals and CSV/JSON export."
+    />
+    <meta name="twitter:image" content="/og-image.svg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "FitFlow",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "Fitness habit tracker with daily check-ins, streaks, weekly summary, goals and CSV/JSON export. It tracks habits you choose to log and gives no medical or health advice.",
+        "author": { "@type": "Person", "name": "Zain Ul Abidin" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>FitFlow needs JavaScript enabled to track your habits.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

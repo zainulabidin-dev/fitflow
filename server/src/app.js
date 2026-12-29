@@ -22,6 +22,20 @@ export function createApp(service) {
   app.get("/api/stats", async (req, res, next) => {
     try { res.json({ stats: await service.stats() }); } catch (err) { next(err); }
   });
+  app.get("/api/stats/weekly", async (req, res, next) => {
+    try { res.json({ summary: await service.weeklySummary(req.query.end || undefined) }); }
+    catch (err) { next(err); }
+  });
+  app.get("/api/export", async (req, res, next) => {
+    try {
+      const format = String(req.query.format || "json").toLowerCase();
+      const data = await service.exportData(format);
+      const stamp = new Date().toISOString().slice(0, 10);
+      res.setHeader("Content-Disposition", `attachment; filename="fitflow-export-${stamp}.${format}"`);
+      if (format === "csv") res.type("text/csv; charset=utf-8").send(data);
+      else res.type("application/json; charset=utf-8").send(JSON.stringify(data, null, 2));
+    } catch (err) { next(err); }
+  });
 
   app.use(notFound);
   app.use(errorHandler);

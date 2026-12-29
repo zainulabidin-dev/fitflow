@@ -4,15 +4,7 @@
 
 FitFlow is a fitness habit tracker built by Zain Ul Abidin with React, Node.js, Express and MongoDB (optional). Create habits with a category, weekly target, colour and icon; check in each day; watch streaks, weekly progress and goals build up. It tracks the habits you choose to log — it does not give medical or health advice and makes no health claims.
 
-## Screenshots
-
-![Desktop](docs/screenshots/desktop-main.png)
-
-![Feature view](docs/screenshots/desktop-feature.png)
-
-![Mobile](docs/screenshots/mobile-main.png)
-
-
+<!-- Screenshots: add after production deploy (dashboard, weekly chart, mobile view). -->
 
 ## Features
 
@@ -22,10 +14,13 @@ FitFlow is a fitness habit tracker built by Zain Ul Abidin with React, Node.js, 
 - **Weekly chart** — hand-built SVG bar chart of check-ins per day over the trailing 7 days
 - **Goals with progress** — link a goal to a habit so check-ins count automatically, or use a manual counter
 - **Stats overview** — checked in today, best current streak, weekly completion, total check-ins
+- **Weekly summary** — trailing-7-day completion, active days, best day, habits on target, change vs the previous 7 days, and per-habit / per-category breakdowns
+- **CSV / JSON export** — download habits, goals and check-in logs from the dashboard (works in API and local demo mode) or via `GET /api/export`; demo records stay labelled `demo` in the file
 - **Search, filter, sort** — by name, category, streak, or not-yet-checked
 - **Demo seed data** — four sample habits and two goals, clearly labelled "demo", generated relative to today so streaks and the chart are alive on first run
 - **API-ready with local fallback** — the client probes the Express API at startup; if it is unreachable, the same UI runs on `localStorage` persistence and says so in a banner
-- **Responsive, accessible UI** — cobalt/peach/charcoal sport-editorial design, labelled controls, `aria-pressed` check-ins, progressbar roles, loading/empty/error states
+- **Responsive, accessible UI** — cobalt/peach/charcoal sport-editorial design, skip link, labelled controls, `aria-pressed` check-ins, progressbar roles, screen-reader chart data table, live search-result count, form errors linked with `aria-describedby`, loading/empty/error states
+- **SEO / social metadata** — description, Open Graph + Twitter cards, JSON-LD `WebApplication`, favicon, web manifest and `robots.txt` (add absolute `og:url`/`og:image` + canonical once the production origin is fixed)
 - **Runs anywhere** — in-memory store for zero-setup demos; set `MONGODB_URI` to persist habits and goals in MongoDB through the same repository interface
 
 ## Stack
@@ -42,10 +37,10 @@ FitFlow is a fitness habit tracker built by Zain Ul Abidin with React, Node.js, 
 fitflow/
 ├── client/                  # React + Vite frontend
 │   └── src/
-│       ├── components/      # Header, StatsOverview, WeeklyChart, HabitCard, HabitForm, GoalSection, SearchFilter, StateViews
+│       ├── components/      # Header, StatsOverview, WeeklyChart, WeeklySummary (+ export), HabitCard, HabitForm, GoalSection, SearchFilter, StateViews
 │       ├── views/           # DashboardView (layout + filtering/sorting)
 │       ├── hooks/           # useFitFlow — repository resolution + all app state
-│       ├── lib/             # api.js (remote repo + fallback), localStore.js, habits.js (streak/stat logic)
+│       ├── lib/             # api.js (remote repo + fallback), localStore.js, habits.js (streak/stat/weekly logic), exportData.js (CSV/JSON builders)
 │       └── styles/          # cobalt/peach/charcoal design system CSS
 ├── server/                  # Node + Express backend
 │   ├── src/
@@ -54,8 +49,8 @@ fitflow/
 │   │   ├── services/        # FitFlowService business logic (transport-agnostic)
 │   │   ├── store/           # repository layer: memoryStore + mongoStore + demo seed
 │   │   ├── middleware/      # 404 + error handling
-│   │   └── utils/           # date/streak logic, validation
-│   └── tests/               # streak, service and API integration tests
+│   │   └── utils/           # date/streak logic, validation, weeklySummary.js, exportData.js
+│   └── tests/               # streak, service, API, security, export/weekly tests
 └── docs/                    # architecture and deployment notes
 ```
 
@@ -78,6 +73,8 @@ The server separates transport (REST routes), business logic (`FitFlowService`) 
 | POST | `/api/goals/:id/progress` | Adjust a manual goal (`{ "delta": 1 }`) |
 | DELETE | `/api/goals/:id` | Delete a goal |
 | GET | `/api/stats` | Overview stats + trailing 7-day series |
+| GET | `/api/stats/weekly?end=YYYY-MM-DD` | Weekly summary: trailing 7 days vs previous 7, best day, per-habit/category breakdown (`end` optional, defaults to today, future dates rejected) |
+| GET | `/api/export?format=json\|csv` | Download habits, goals and check-in logs as an attachment (JSON includes flattened `logs`; CSV is one row per check-in, plus a dateless row for habits with no logs) |
 
 ## Local setup
 

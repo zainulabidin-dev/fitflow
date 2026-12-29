@@ -14,9 +14,9 @@ export default function GoalSection({ goals, habits, onCreate, onAdjust, onDelet
   }
 
   return (
-    <section className="panel" aria-label="Goals">
+    <section className="panel" aria-labelledby="goals-heading">
       <div className="panel-head">
-        <h2><span className="panel-index">03</span> Goals</h2>
+        <h2 id="goals-heading"><span className="panel-index">04</span> Goals</h2>
         <p>Linked goals count habit check-ins automatically</p>
       </div>
 
@@ -54,10 +54,10 @@ export default function GoalSection({ goals, habits, onCreate, onAdjust, onDelet
 
       <form className="goal-form" onSubmit={handleSubmit} aria-label="Add a goal">
         <h3>Set a goal</h3>
-        {formError && <p className="form-error" role="alert">{formError}</p>}
+        {formError && <p className="form-error" role="alert" id="goal-form-error">{formError}</p>}
         <label className="field">
           <span>Goal title</span>
-          <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. 12 morning runs this month" maxLength={80} required aria-label="Goal title" />
+          <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. 12 morning runs this month" maxLength={80} required aria-label="Goal title" aria-invalid={Boolean(formError)} aria-describedby={formError ? "goal-form-error" : undefined} />
         </label>
         <div className="form-row">
           <label className="field">

@@ -2,6 +2,8 @@ import { randomUUID } from "node:crypto";
 import { countInLastDays, currentStreak, isValidKey, lastNDays, longestStreak, todayKey } from "../utils/dates.js";
 import { validateGoalInput, validateHabitInput, ValidationError } from "../utils/validation.js";
 import { demoGoals, demoHabits } from "../store/seed.js";
+import { buildCsvExport, buildJsonExport } from "../utils/exportData.js";
+import { buildWeeklySummary } from "../utils/weeklySummary.js";
 
 export class NotFoundError extends Error {
   constructor(message) { super(message); this.name = "NotFoundError"; this.status = 404; }
@@ -140,6 +142,23 @@ export class FitFlowService {
     const removed = await this.store.deleteGoal(id);
     if (!removed) throw new NotFoundError("Goal not found.");
     return { id, deleted: true };
+  }
+
+  /** Trailing-7-day summary vs the previous 7 days. `end` defaults to today. */
+  async weeklySummary(endKey = todayKey()) {
+    if (!isValidKey(endKey)) throw new ValidationError("end must be a valid YYYY-MM-DD date.");
+    if (endKey > todayKey()) throw new ValidationError("end cannot be a future date.");
+    const habits = (await this.store.listHabits()).map((h) => decorateHabit(h, endKey));
+    return buildWeeklySummary(habits, endKey);
+  }
+
+  /** Export habits, goals and check-in logs as JSON (object) or CSV (string). */
+  async exportData(format = "json") {
+    if (!["json", "csv"].includes(format)) {
+      throw new ValidationError("format must be json or csv.");
+    }
+    const [habits, goals] = await Promise.all([this.listHabits(), this.listGoals()]);
+    return format === "csv" ? buildCsvExport(habits) : buildJsonExport({ habits, goals });
   }
 
   async stats() {

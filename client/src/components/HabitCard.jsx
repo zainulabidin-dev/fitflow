@@ -28,13 +28,13 @@ export default function HabitCard({ habit, onToggle, onEdit, onDelete }) {
         <span style={{ width: `${habit.weekProgress}%` }} />
       </div>
 
-      <div className="week-dots" aria-label={`${habit.name} check-ins for the last 7 days`}>
+      <div className="week-dots" role="group" aria-label={`${habit.name} check-ins for the last 7 days`}>
         {week.map((date) => {
           const done = habit.checkins.includes(date);
           const isToday = date === todayKey();
           return (
             <button key={date} type="button" aria-pressed={done}
-              aria-label={`${done ? "Remove" : "Add"} ${habit.name} check-in for ${isToday ? "today" : dayLabel(date)}`}
+              aria-label={`${done ? "Remove" : "Add"} ${habit.name} check-in for ${isToday ? `today, ${date}` : `${dayLabel(date)} ${date}`}`}
               className={`dot${done ? " dot--done" : ""}${isToday ? " dot--today" : ""}`}
               onClick={() => onToggle(habit.id, date)}>
               {dayLabel(date).slice(0, 1)}

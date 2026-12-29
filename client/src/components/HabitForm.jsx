@@ -20,11 +20,11 @@ export default function HabitForm({ initial, onSubmit, onCancel }) {
   return (
     <form className="habit-form" onSubmit={handleSubmit} aria-label={initial ? "Edit habit" : "Add a habit"}>
       <h3>{initial ? `Edit “${initial.name}”` : "Add a habit"}</h3>
-      {formError && <p className="form-error" role="alert">{formError}</p>}
+      {formError && <p className="form-error" role="alert" id="habit-form-error">{formError}</p>}
       <label className="field">
         <span>Habit name</span>
         <input value={form.name} onChange={(e) => set("name", e.target.value)}
-          placeholder="e.g. Morning run" maxLength={60} required aria-label="Habit name" />
+          placeholder="e.g. Morning run" maxLength={60} required aria-label="Habit name" aria-invalid={Boolean(formError)} aria-describedby={formError ? "habit-form-error" : undefined} autoFocus />
       </label>
       <div className="form-row">
         <label className="field field--grow">

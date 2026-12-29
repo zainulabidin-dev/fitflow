@@ -12,7 +12,7 @@ FitFlow is a MERN-style habit tracker split into a React client and an Express A
   - `MemoryStore` (default): zero-setup demo mode, resets on restart.
   - `MongoStore`: Mongoose models, enabled by `MONGODB_URI`.
   - `seed.js`: labelled demo habits/goals with dates generated relative to today.
-- **Utils** (`server/src/utils/`) — pure date/streak functions and input validation, unit-tested directly.
+- **Utils** (`server/src/utils/`) — pure date/streak functions, input validation, `weeklySummary.js` (trailing-7 vs previous-7 aggregation) and `exportData.js` (JSON/CSV builders with CSV escaping + spreadsheet-formula guard), unit-tested directly.
 - **Middleware** — JSON 404s and a central error handler mapping `ValidationError` (400) and `NotFoundError` (404).
 
 ## Data model
@@ -31,7 +31,12 @@ Check-ins are date keys in the user's local calendar day, never timestamps — a
 - Longest streak: best consecutive run across all check-ins.
 - Weekly progress: check-ins in the trailing 7 days divided by `targetPerWeek`, capped at 100%.
 
-The client re-implements these pure functions in `client/src/lib/habits.js` so local fallback mode computes identical numbers; the server versions are the tested reference.
+The client re-implements these pure functions in `client/src/lib/habits.js` (including `computeWeeklySummary`) and `client/src/lib/exportData.js` so local fallback mode computes identical numbers and exports; the server versions are the tested reference.
+
+## Weekly summary and export
+
+- `GET /api/stats/weekly?end=YYYY-MM-DD` — trailing 7 days ending on `end` (default today, future rejected) vs the previous 7: completion % (capped at 100 for display, raw counts kept), active days, average/day, best day, habits meeting target, previous-week change (`changePercent: null` when there is no baseline), per-day, per-category and per-habit breakdowns. The dashboard `WeeklySummary` panel renders the same shape computed client-side.
+- `GET /api/export?format=json|csv` — attachment download. JSON: `{ app, exportVersion, exportedAt, demoDataIncluded, habits, goals, logs }` with logs flattened to one row per check-in. CSV: `date,habit_id,habit_name,category,target_per_week,demo,checked_in`, one row per check-in plus a dateless `checked_in=false` row for habits with no logs, so every habit appears. Demo records keep `demo: true` in both formats. Dashboard export buttons generate the same files client-side, so export also works in local demo mode.
 
 ## Client layers
 
@@ -39,7 +44,7 @@ The client re-implements these pure functions in `client/src/lib/habits.js` so l
 - `lib/localStore.js` — `localStorage` repository with the same async interface and the same demo seed.
 - `hooks/useFitFlow.js` — resolves the repository once, owns habits/goals/stats state, exposes mutations.
 - `views/DashboardView.jsx` — layout, search/filter/sort state, form orchestration.
-- `components/` — presentational pieces: header, stats, SVG weekly chart, habit cards/forms, goals, state views.
+- `components/` — presentational pieces: header, stats, SVG weekly chart (with screen-reader data table), weekly summary + export, habit cards/forms, goals, state views.
 
 ## Design
 

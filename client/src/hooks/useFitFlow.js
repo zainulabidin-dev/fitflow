@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { resolveRepository } from "../lib/api.js";
-import { computeStats, decorateGoal, decorateHabit } from "../lib/habits.js";
+import { computeStats, computeWeeklySummary, decorateGoal, decorateHabit } from "../lib/habits.js";
 
 /**
  * Owns all FitFlow state. Resolves the data repository once (API when
@@ -51,9 +51,10 @@ export function useFitFlow() {
   }, [refresh]);
 
   const stats = useMemo(() => computeStats(habits), [habits]);
+  const weeklySummary = useMemo(() => computeWeeklySummary(habits), [habits]);
 
   return {
-    mode, habits, goals, stats, status, error, notice,
+    mode, habits, goals, stats, weeklySummary, status, error, notice,
     clearNotice: () => setNotice(""),
     retry: load,
     createHabit: (input) => run((r) => r.createHabit(input), "Habit added. First check-in is yours to take."),
