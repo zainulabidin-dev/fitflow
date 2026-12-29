@@ -12,3 +12,7 @@
 
 ## 2026-12-29 (Infra)
 - Added MIT `LICENSE` and GitHub Actions CI (`.github/workflows/ci.yml`: install, test, check/build as applicable). Not pushed/deployed in this change.
+
+## 2026-12-29 — Premium UI redesign
+
+- Kinetic Lab premium redesign: dark ink-navy/volt/cyan identity, 3D tilt + spotlight cards, hero parallax, ticker, micro-interactions, reduced-motion + responsive preserved.

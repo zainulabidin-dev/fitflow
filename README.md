@@ -19,7 +19,7 @@ FitFlow is a fitness habit tracker built by Zain Ul Abidin with React, Node.js, 
 - **Search, filter, sort** — by name, category, streak, or not-yet-checked
 - **Demo seed data** — four sample habits and two goals, clearly labelled "demo", generated relative to today so streaks and the chart are alive on first run
 - **API-ready with local fallback** — the client probes the Express API at startup; if it is unreachable, the same UI runs on `localStorage` persistence and says so in a banner
-- **Responsive, accessible UI** — cobalt/peach/charcoal sport-editorial design, skip link, labelled controls, `aria-pressed` check-ins, progressbar roles, screen-reader chart data table, live search-result count, form errors linked with `aria-describedby`, loading/empty/error states
+- **Responsive, accessible UI** — "Kinetic Lab" dark ink-navy/volt-lime/cyan glass design with CSS 3D tilt cards, pointer spotlight, hero parallax and micro-interactions (all disabled under `prefers-reduced-motion`), skip link, labelled controls, `aria-pressed` check-ins, progressbar roles, screen-reader chart data table, live search-result count, form errors linked with `aria-describedby`, loading/empty/error states
 - **SEO / social metadata** — description, Open Graph + Twitter cards, JSON-LD `WebApplication`, favicon, web manifest and `robots.txt` (add absolute `og:url`/`og:image` + canonical once the production origin is fixed)
 - **Runs anywhere** — in-memory store for zero-setup demos; set `MONGODB_URI` to persist habits and goals in MongoDB through the same repository interface
 
@@ -41,7 +41,7 @@ fitflow/
 │       ├── views/           # DashboardView (layout + filtering/sorting)
 │       ├── hooks/           # useFitFlow — repository resolution + all app state
 │       ├── lib/             # api.js (remote repo + fallback), localStore.js, habits.js (streak/stat/weekly logic), exportData.js (CSV/JSON builders)
-│       └── styles/          # cobalt/peach/charcoal design system CSS
+│       └── styles/          # Kinetic Lab design system CSS
 ├── server/                  # Node + Express backend
 │   ├── src/
 │   │   ├── config/          # environment config

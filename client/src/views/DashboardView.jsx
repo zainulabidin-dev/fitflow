@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { initTilt } from "../lib/tilt.js";
 import Header from "../components/Header.jsx";
 import StatsOverview from "../components/StatsOverview.jsx";
 import WeeklyChart from "../components/WeeklyChart.jsx";
@@ -15,6 +16,7 @@ export default function DashboardView({ flow }) {
   const [sort, setSort] = useState("created");
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(null);
+  useEffect(() => initTilt(), []);
 
   const visibleHabits = useMemo(() => {
     const q = search.trim().toLowerCase();

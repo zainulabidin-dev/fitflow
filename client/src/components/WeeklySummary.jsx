@@ -21,22 +21,22 @@ export default function WeeklySummary({ summary, habits, goals }) {
       </div>
 
       <div className="summary-grid">
-        <article className="summary-card">
+        <article className="summary-card" data-tilt>
           <p className="stat-label">Completion</p>
           <p className="stat-value">{totals.completionPercent}%</p>
           <p className="stat-sub">{totals.checkins} of {totals.target} targeted check-ins</p>
         </article>
-        <article className="summary-card">
+        <article className="summary-card" data-tilt>
           <p className="stat-label">Active days</p>
           <p className="stat-value">{totals.activeDays}/7</p>
           <p className="stat-sub">{totals.averagePerDay} check-ins per day on average</p>
         </article>
-        <article className="summary-card">
+        <article className="summary-card" data-tilt>
           <p className="stat-label">Best day</p>
           <p className="stat-value">{bestDay ? dayLabel(bestDay.date) : "—"}</p>
           <p className="stat-sub">{bestDay ? `${bestDay.count} check-ins on ${bestDay.date}` : "No check-ins this week"}</p>
         </article>
-        <article className="summary-card">
+        <article className="summary-card" data-tilt>
           <p className="stat-label">Habits on target</p>
           <p className="stat-value">{totals.habitsMeetingTarget}/{totals.habits}</p>
           <p className="stat-sub">met their weekly target</p>

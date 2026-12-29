@@ -8,7 +8,7 @@ export default function StatsOverview({ stats }) {
   return (
     <section aria-label="Stats overview" className="stats-grid">
       {cards.map((card, i) => (
-        <article key={card.label} className={`stat-card${i === 0 ? " stat-card--accent" : ""}`}>
+        <article key={card.label} data-tilt className={`stat-card${i === 0 ? " stat-card--accent" : ""}`}>
           <p className="stat-label">{card.label}</p>
           <p className="stat-value">{card.value}</p>
           <p className="stat-sub">{card.sub}</p>

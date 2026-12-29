@@ -4,7 +4,7 @@ export default function HabitCard({ habit, onToggle, onEdit, onDelete }) {
   const week = lastNDays(7);
   const accent = colorHex(habit.color);
   return (
-    <article className="habit-card" style={{ "--accent": accent }}>
+    <article className="habit-card" data-tilt style={{ "--accent": accent }}>
       <div className="habit-top">
         <span className="habit-icon" aria-hidden="true">{iconGlyph(habit.icon)}</span>
         <div className="habit-title">
