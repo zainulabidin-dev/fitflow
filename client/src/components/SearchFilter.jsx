@@ -1,6 +1,6 @@
 import { CATEGORIES } from "../lib/habits.js";
 
-export default function SearchFilter({ search, setSearch, category, setCategory, sort, setSort }) {
+export default function SearchFilter({ search, setSearch, category, setCategory, sort, setSort, incompleteOnly = false, setIncompleteOnly = () => {}, incompleteCount = 0 }) {
   return (
     <div className="filter-bar" role="search">
       <label className="field field--grow">
@@ -15,6 +15,15 @@ export default function SearchFilter({ search, setSearch, category, setCategory,
           {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
         </select>
       </label>
+      <button
+        type="button"
+        className={`filter-toggle ${incompleteOnly ? "active" : ""}`}
+        onClick={() => setIncompleteOnly((value) => !value)}
+        aria-pressed={incompleteOnly}
+      >
+        {incompleteOnly ? "Showing outstanding" : "Not checked today"}
+        <span>{incompleteCount}</span>
+      </button>
       <label className="field">
         <span>Sort</span>
         <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort habits">
