@@ -388,3 +388,35 @@ html, body { overflow-x: clip; }
 @media (max-width: 380px) {
   :where(.toolbar, .form-actions, .modal__actions) { min-width: 0; flex-wrap: wrap; }
 }
+
+
+.filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 8px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  color: var(--muted);
+  background: rgba(11,18,32,.65);
+  font-weight: 750;
+  white-space: nowrap;
+}
+.filter-toggle span {
+  display: inline-grid;
+  min-width: 23px;
+  height: 23px;
+  place-items: center;
+  padding: 0 5px;
+  border-radius: 999px;
+  color: #101a05;
+  background: var(--volt);
+  font-size: .75rem;
+}
+.filter-toggle.active {
+  color: var(--volt);
+  border-color: rgba(198,245,66,.55);
+  background: rgba(198,245,66,.09);
+}
