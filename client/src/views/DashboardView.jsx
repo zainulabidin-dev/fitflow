@@ -14,6 +14,7 @@ export default function DashboardView({ flow }) {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState("created");
+  const [incompleteOnly, setIncompleteOnly] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   useEffect(() => initTilt(), []);
@@ -21,14 +22,16 @@ export default function DashboardView({ flow }) {
   const visibleHabits = useMemo(() => {
     const q = search.trim().toLowerCase();
     const filtered = flow.habits.filter(
-      (h) => (!q || h.name.toLowerCase().includes(q)) && (!category || h.category === category)
+      (h) => (!q || h.name.toLowerCase().includes(q)) &&
+        (!category || h.category === category) &&
+        (!incompleteOnly || !h.checkedToday)
     );
     const sorted = [...filtered];
     if (sort === "streak") sorted.sort((a, b) => b.currentStreak - a.currentStreak);
     if (sort === "name") sorted.sort((a, b) => a.name.localeCompare(b.name));
     if (sort === "unchecked") sorted.sort((a, b) => Number(a.checkedToday) - Number(b.checkedToday));
     return sorted;
-  }, [flow.habits, search, category, sort]);
+  }, [flow.habits, search, category, sort, incompleteOnly]);
 
   if (flow.status === "loading") return <main className="shell" id="main-content"><Header mode={flow.mode} /><LoadingState /></main>;
   if (flow.status === "error") return <main className="shell" id="main-content"><Header mode={flow.mode} /><ErrorState message={flow.error} onRetry={flow.retry} /></main>;
@@ -80,7 +83,9 @@ export default function DashboardView({ flow }) {
         )}
 
         <SearchFilter search={search} setSearch={setSearch} category={category}
-          setCategory={setCategory} sort={sort} setSort={setSort} />
+          setCategory={setCategory} sort={sort} setSort={setSort}
+          incompleteOnly={incompleteOnly} setIncompleteOnly={setIncompleteOnly}
+          incompleteCount={flow.habits.filter((habit) => !habit.checkedToday).length} />
         <p className="sr-only" role="status">
           Showing {visibleHabits.length} of {flow.habits.length} habits
         </p>
@@ -89,7 +94,7 @@ export default function DashboardView({ flow }) {
           <EmptyHabits
             filtered={flow.habits.length > 0}
             onAdd={() => setFormOpen(true)}
-            onClearFilters={() => { setSearch(""); setCategory(""); }}
+            onClearFilters={() => { setSearch(""); setCategory(""); setIncompleteOnly(false); }}
           />
         ) : (
           <div className="habit-grid">
